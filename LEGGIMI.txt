@@ -1,0 +1,23 @@
+CASA & SOLDI — VERSIONE PERSONALE v2
+
+NOVITÀ
+- Home in stile vera app mobile
+- Grande indicatore circolare del budget mensile
+- Budget residuo visibile immediatamente
+- 4 pulsanti rapidi: Uscita, Entrata, Budget, Movimenti
+- Categorie accompagnate da icone
+- Interfaccia più colorata e leggibile su iPhone
+- Layout ottimizzato anche per Windows
+
+FUNZIONI
+- Nome personale
+- Budget mensile
+- Entrate e uscite
+- Categorie personalizzabili
+- Saldo e disponibilità
+- Riepilogo mensile
+- Analisi uscite per categoria
+- Storico movimenti
+- Backup import/export
+
+Questa versione è INDIVIDUALE: nessuna sincronizzazione con gli altri componenti della famiglia.

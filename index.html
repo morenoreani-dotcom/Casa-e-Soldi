@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f3eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bilancio Famiglia" />
+  <title>Bilancio Famiglia</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="app-badge">💶</div>
+      <div>
+        <div class="eyebrow">IL MIO BILANCIO</div>
+        <h1>Casa & Soldi</h1>
+      </div>
+    </div>
+    <button id="settingsBtn" class="icon-btn" aria-label="Impostazioni">⚙️</button>
+  </header>
+
+  <main class="container">
+    <section class="welcome-card">
+      <div>
+        <div class="welcome-emoji">👋</div>
+        <h2 id="welcomeName">Ciao!</h2>
+        <p>Controlla il tuo budget e registra le spese in pochi secondi.</p>
+      </div>
+      <div class="mini-date" id="currentMonthLabel"></div>
+    </section>
+    <section class="dashboard-card">
+      <div class="donut-wrap">
+        <div id="budgetDonut" class="budget-donut">
+          <div class="donut-center">
+            <span>Disponibile</span>
+            <strong id="donutRemaining">€ 0</strong>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-numbers">
+        <div class="dash-stat">
+          <span>💰 Entrate</span>
+          <strong id="incomeTotal">€ 0,00</strong>
+        </div>
+        <div class="dash-stat">
+          <span>💸 Uscite</span>
+          <strong id="expenseTotal">€ 0,00</strong>
+        </div>
+        <div class="dash-stat">
+          <span>🏦 Saldo</span>
+          <strong id="balanceTotal">€ 0,00</strong>
+        </div>
+        <div class="dash-stat highlight">
+          <span>🎯 Budget residuo</span>
+          <strong id="budgetRemaining">€ 0,00</strong>
+          <small id="budgetStatus">Imposta il tuo budget mensile</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-actions">
+      <button id="quickExpenseBtn" class="quick-action expense-action" type="button">
+        <span class="qa-icon">💸</span><span><strong>Aggiungi uscita</strong><small>Registra una spesa</small></span>
+      </button>
+      <button id="quickIncomeBtn" class="quick-action income-action" type="button">
+        <span class="qa-icon">💰</span><span><strong>Aggiungi entrata</strong><small>Registra un incasso</small></span>
+      </button>
+      <button id="quickBudgetBtn" class="quick-action budget-action" type="button">
+        <span class="qa-icon">🎯</span><span><strong>Budget</strong><small>Imposta il limite</small></span>
+      </button>
+      <button id="quickHistoryBtn" class="quick-action history-action" type="button">
+        <span class="qa-icon">📋</span><span><strong>Movimenti</strong><small>Vedi lo storico</small></span>
+      </button>
+    </section>
+
+    <section id="movementPanel" class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">VELOCE E SEMPLICE</div>
+          <h2>Aggiungi un movimento</h2>
+        </div>
+      </div>
+
+      <div class="type-toggle">
+        <button id="expenseToggle" class="type-choice active expense-choice" type="button">💸 Uscita</button>
+        <button id="incomeToggle" class="type-choice income-choice" type="button">💰 Entrata</button>
+      </div>
+      <form id="transactionForm" class="form-grid">
+        <label class="hidden-field">
+          Tipo
+          <select id="type" required>
+            <option value="expense">Uscita</option>
+            <option value="income">Entrata</option>
+          </select>
+        </label>
+
+        <label>
+          Importo (€)
+          <input id="amount" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="0,00" required />
+        </label>
+
+        <label>
+          Data
+          <input id="date" type="date" required />
+        </label>
+
+        <label>
+          Categoria
+          <select id="category" required></select>
+        </label>
+
+        <label class="full">
+          Descrizione
+          <input id="description" type="text" maxlength="80" placeholder="Es. Spesa settimanale, stipendio..." />
+        </label>
+
+        <button class="primary full" type="submit">Aggiungi movimento</button>
+      </form>
+    </section>
+
+
+    <section id="budgetPanel" class="panel budget-panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">IL MIO BUDGET</div>
+          <h2>Budget mensile</h2>
+        </div>
+      </div>
+      <div class="budget-layout">
+        <label>
+          Quanto vuoi spendere questo mese? (€)
+          <input id="familyBudget" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Es. 1200" />
+        </label>
+        <button id="saveFamilyBudget" class="primary" type="button">Salva budget</button>
+      </div>
+      <div class="budget-note">Le uscite del mese verranno sottratte automaticamente dal budget.</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head split">
+        <div>
+          <div class="eyebrow">ANALISI</div>
+          <h2>Riepilogo del mese</h2>
+        </div>
+        <input id="monthFilter" type="month" />
+      </div>
+
+      <div id="categoryBreakdown" class="breakdown"></div>
+    </section>
+
+    <section id="historyPanel" class="panel">
+      <div class="panel-head split">
+        <div>
+          <div class="eyebrow">MOVIMENTI</div>
+          <h2>Storico</h2>
+        </div>
+        <div class="toolbar">
+          <button id="exportBtn" class="secondary" type="button">Esporta dati</button>
+          <label class="secondary file-label">
+            Importa dati
+            <input id="importInput" type="file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+      </div>
+      <div id="transactionList" class="transactions"></div>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-card">
+      <div class="panel-head split">
+        <div>
+          <div class="eyebrow">PERSONALIZZA</div>
+          <h2>Famiglia e categorie</h2>
+        </div>
+        <button class="icon-btn" value="cancel" aria-label="Chiudi">✕</button>
+      </div>
+
+      <div class="settings-section">
+        <h3>Il mio profilo</h3>
+        <div class="inline-add">
+          <input id="personalName" type="text" maxlength="30" placeholder="Il tuo nome" />
+          <button id="saveNameBtn" type="button" class="primary">Salva nome</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Categorie entrate</h3>
+        <div id="incomeCategoriesList" class="chip-list"></div>
+        <div class="inline-add">
+          <input id="newIncomeCategory" type="text" maxlength="30" placeholder="Nuova categoria entrata" />
+          <button id="addIncomeCategoryBtn" type="button" class="primary">Aggiungi</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Categorie uscite</h3>
+        <div id="expenseCategoriesList" class="chip-list"></div>
+        <div class="inline-add">
+          <input id="newExpenseCategory" type="text" maxlength="30" placeholder="Nuova categoria uscita" />
+          <button id="addExpenseCategoryBtn" type="button" class="primary">Aggiungi</button>
+        </div>
+      </div>
+
+      
+      <div class="danger-zone">
+        <button id="resetBtn" type="button" class="danger">Cancella tutti i dati</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

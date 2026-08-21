@@ -1,0 +1,17 @@
+{
+  "name": "Casa & Soldi Personale",
+  "short_name": "Casa & Soldi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f3eb",
+  "theme_color": "#f7f3eb",
+  "description": "Budget personale, entrate, uscite e categorie.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
